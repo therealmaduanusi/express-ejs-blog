@@ -3,7 +3,8 @@ import express from "express";
 const app = express();
 const port = 3000;
 
-app.set("views", "./views");
+app.set("view engine", "ejs");
+// app.set("views", "./views");
 
 const posts = [
     { id: 1, title: 'First Post', content: 'This is the first post.', userId: 'user1' },
