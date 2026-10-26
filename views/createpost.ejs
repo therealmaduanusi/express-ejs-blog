@@ -1,0 +1,18 @@
+<%- include('partial/header') %>
+    <header class="createpost-header">
+        <h1>Create New Post</h1>
+    </header>
+    <main class="createpost-main">
+        <form action="/post" method="POST">
+            <div>
+                <label for="title">Title <span style="color: red;">*</span></label>
+                <input type="text" id="title" name="title" placeholder="Enter a descriptive title..." required>
+            </div>
+            <div>
+                <label for="content">Content <span style="color: red;">*</span></label>
+                <textarea id="content" name="content" placeholder="Write your thoughts here..." required></textarea>
+            </div>
+            <button type="submit">Create Post</button>
+        </form>
+    </main>
+<%- include('partial/footer') %>

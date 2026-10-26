@@ -1,0 +1,32 @@
+<%- include('partial/header') %>
+    <header class="blogs-header">
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <!-- <li><a href="/feeds">Feeds</a></li> -->
+                <li><a href="/about">About</a></li>
+                <li><a href="/createpost">Create Post &rarr;</a></li>
+            </ul>
+        </nav>
+        <div>
+            <div class="logo">M</div>
+            <!-- <h1>Bloggie</h1> -->
+            <!-- <p>Welcome to the blog feed!</p> -->
+        </div>
+    </header>
+
+    <main class="blogs-main">
+        <div>
+            <h2>Latest Posts </h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sit minima ex maxime. Aliquam explicabo omnis cumque quasi sint deleniti repudiandae.</p>
+        </div>
+        <ul>
+            <% posts.forEach(post => { %>
+                <li>
+                    <h3><%= post.title %></h3>
+                    <p><%= post.content %></p>
+                </li>
+            <% }); %>
+        </ul>
+    </main>
+<%- include('partial/footer') %>
