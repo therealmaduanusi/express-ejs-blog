@@ -7,13 +7,17 @@ app.set("view engine", "ejs");
 // app.set("views", "./views");
 
 const posts = [
-    { id: 1, title: 'First Post', content: 'This is the first post.', userId: 'user1' },
+    { id: 3, title: 'Third Post', content: 'This is the third post.', userId: 'user3' },
     { 
         id: 2, 
         title: 'Second Post', 
         content: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequatur unde sint quae culpa, nesciunt porro facere impedit dolorum iusto ducimus, qui optio molestias hic excepturi. Magni maxime deserunt magnam perferendis, ipsam iusto voluptatum a, veniam ad id quos iste reprehenderit veritatis blanditiis cupiditate labore explicabo. Quaerat, repellat odit cupiditate nesciunt totam debitis eius eligendi ducimus pariatur aliquid voluptatum, quia sed commodi minus itaque architecto ratione aspernatur qui sapiente ea hic tenetur in? Reiciendis molestias ad laborum ipsa! Natus mollitia magnam provident dolorum autem perspiciatis, incidunt quae voluptate accusamus? Hic voluptates doloremque cum odio quaerat repudiandae odit consectetur ullam sint voluptatum.', 
-        userId: 'user2' },
-    { id: 3, title: 'Third Post', content: 'This is the third post.', userId: 'user3' }
+        userId: 'user2' 
+    },
+    { id: 1, 
+        title: 'First Post', 
+        content: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus corrupti inventore fugiat minus tempore suscipit tempora accusamus ullam. Accusantium, aliquam.', userId: 'user1' 
+    }
 ];
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
@@ -25,6 +29,13 @@ app.get('/', (req, res) => {
 app.get('/feeds', (req, res) => {
     res.render('blogs.ejs', { posts: posts });
 });
+
+app.get('/feeds/:id', (req, res) => {
+    const postid = Number(req.params.id);
+    const post = posts.find(post => post.id === postid);
+    // console.log(post);
+    res.render('useridpost.ejs', { post: post});
+})
 
 app.get('/createpost', (req, res) => {
     res.render('createpost.ejs');
