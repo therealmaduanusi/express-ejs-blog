@@ -198,10 +198,10 @@ header {
 .blogs-main .see-more-btn {
     border: none;
     cursor: pointer;
-    background-color: transparent;
     color: var(--color-primary);
     font-size: 1rem;
     text-transform: capitalize;
+    text-decoration: none;
 }
 .blogs-main .see-more-btn:hover {
     color: var(--color-primary-hover);
