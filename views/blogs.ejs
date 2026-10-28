@@ -25,7 +25,11 @@
                 <li>
                     <h3 class="post-title"><%= post.title %></h3>
                     <p class="post-content"><%= post.content.length > 150 ? post.content.slice(0, 150) + '...' : post.content %></p>
-                    <%- post.content.length > 150 ? '<button class="see-more-btn" type="button">See more &rarr;</button>' : '' %>
+                    <% if (post.content.length > 150) { %>
+                        <a href="/feeds/<%= post.id %>" class="see-more-btn">
+                            See more &rarr;
+                        </a>
+                    <% } %>
                 </li>
             <% }); %>
         </ul>
