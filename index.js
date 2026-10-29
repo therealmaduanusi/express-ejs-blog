@@ -7,16 +7,23 @@ app.set("view engine", "ejs");
 // app.set("views", "./views");
 
 const posts = [
-    { id: 3, title: 'Third Post', content: 'This is the third post.', userId: 'user3' },
+    { id: 3, title: 'Third Post', 
+        content: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sit minima ex maxime. Aliquam explicabo omnis cumque quasi sint deleniti repudiandae.', 
+        userId: 'user3', 
+        date: new Date("2026-07-24").toDateString() 
+    },
     { 
         id: 2, 
         title: 'Second Post', 
         content: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequatur unde sint quae culpa, nesciunt porro facere impedit dolorum iusto ducimus, qui optio molestias hic excepturi. Magni maxime deserunt magnam perferendis, ipsam iusto voluptatum a, veniam ad id quos iste reprehenderit veritatis blanditiis cupiditate labore explicabo. Quaerat, repellat odit cupiditate nesciunt totam debitis eius eligendi ducimus pariatur aliquid voluptatum, quia sed commodi minus itaque architecto ratione aspernatur qui sapiente ea hic tenetur in? Reiciendis molestias ad laborum ipsa! Natus mollitia magnam provident dolorum autem perspiciatis, incidunt quae voluptate accusamus? Hic voluptates doloremque cum odio quaerat repudiandae odit consectetur ullam sint voluptatum.', 
-        userId: 'user2' 
+        userId: 'user2' ,
+        date: new Date("2021-10-07").toDateString()
     },
     { id: 1, 
         title: 'First Post', 
-        content: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus corrupti inventore fugiat minus tempore suscipit tempora accusamus ullam. Accusantium, aliquam.', userId: 'user1' 
+        content: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus corrupti inventore fugiat minus tempore suscipit tempora accusamus ullam. Accusantium, aliquam.', 
+        userId: 'user1',
+        date: new Date("2020-09-10").toDateString()
     }
 ];
 app.use(express.static('public'));
@@ -46,7 +53,8 @@ app.post('/post', (req, res) => {
     const newPost = {
         id: posts.length + 1,
         title: title,
-        content: content
+        content: content,
+        date: new Date().toDateString()
     };
     posts.unshift(newPost);
     console.log(req.body);
