@@ -165,21 +165,89 @@ header {
 }
 @media (max-width: 600px) {
     .blogs-header li:nth-child(3) a {
-        font-size: 12px;
+        font-size: var(--text-sm);
     }
 }
 .blogs-header li:nth-child(3) a:hover {
     background-color: var(--color-primary-hover);
+}
+
+.burgercontainer-header {
+    display: none;
+}
+/* Hide the checkbox and hamburger icon on desktop screens */
+.menu-toggle {
+    display: none;
+}
+/* Burger styles */
+@media (max-width: 500px) {
+    .burgercontainer-header {
+        display: block;
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.2rem;
+        z-index: 1;
+    }
+    .burgers {
+        width: 2rem;
+        height: 0.3rem;
+        justify-self: flex-start;
+        background-color: var(--color-primary);
+        border-radius: 5rem;
+    }
+
+    .blogs-header nav {
+        display: none; /* Hide default inline menu links */
+        background-color: var(--color-surface);
+        position: absolute;
+        top: 10px;
+        right: 0;
+        left: 50%;
+        bottom: 50%;
+        border-bottom-left-radius: 5px;
+    }
+    .blogs-header nav > ul {
+        flex-direction: column;
+        /* align-items: center; */
+        row-gap: 10px;
+        color: var(--color-text);
+    }
+    .menu-toggle:checked p {
+        color: red;
+    }
+
+    /* when checkbox is checked, select the sibling nav-links element */
+    .menu-toggle:checked ~ nav {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Animated Morph: Turn hamburger icon bars into an "X" when checked */
+    .menu-toggle:checked ~ .burgercontainer-header .burger1:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle:checked ~ .burgercontainer-header .burger2:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked ~ .burgercontainer-header .burger3:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
 }
 .blogs-header .logo {
     justify-self: flex-start;
 }
 /* Blogs main */
 .blogs-main {
-    padding: 1.5rem;
+    padding: 1.5rem 0.625rem;
     row-gap: 1.5rem;
 }
-.blogs-main p {
+.blogs-main > ul h3 {
+    color: var(--color-text);
+}
+.blogs-main > div > p {
     color: var(--color-text-muted);
 }
 .blogs-main ul {
@@ -193,18 +261,31 @@ header {
     background-color: var(--color-surface);
     padding: 1rem;
     border-radius: 5px;
+    color: var(--color-text);
 }
 
 .blogs-main .see-more-btn {
     border: none;
     cursor: pointer;
     color: var(--color-primary);
-    font-size: 1rem;
+    font-size: var(--text-sm);
     text-transform: capitalize;
     text-decoration: none;
 }
 .blogs-main .see-more-btn:hover {
     color: var(--color-primary-hover);
+}
+.blogs-main .date {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+/* useridpost main */
+@media (max-width: 900px) {
+    .useridpost-main {
+        padding: 1.5rem 0.625rem;
+        text-align: center;
+    }
 }
 
 /* CREATE POST PAGE */
