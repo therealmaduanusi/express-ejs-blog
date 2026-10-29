@@ -1,5 +1,12 @@
 <%- include('partial/header') %>
     <header class="blogs-header">
+        <!-- The checkbox tracks the open/close state -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burgercontainer-header">
+            <div class="burgers burger1"></div>
+            <div class="burgers burger2"></div>
+            <div class="burgers burger3"></div>
+        </label>
         <nav>
             <ul>
                 <li><a href="/">Home</a></li>
@@ -8,6 +15,7 @@
                 <li><a href="/createpost">Create Post &rarr;</a></li>
             </ul>
         </nav>
+        
         <div>
             <div class="logo">M</div>
             <!-- <h1>Bloggie</h1> -->
@@ -18,7 +26,7 @@
     <main class="blogs-main">
         <div>
             <h2>Latest Posts </h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sit minima ex maxime. Aliquam explicabo omnis cumque quasi sint deleniti repudiandae.</p>
+            <p>Explore into the realm of reading some amazing stories, novel or even sharing yours for others to read and have fun by going into your great mind of wonders</p>
         </div>
         <ul>
             <% posts.forEach(post => { %>
@@ -30,6 +38,7 @@
                             See more &rarr;
                         </a>
                     <% } %>
+                    <p class="date">Publised: <%= post.date %> </p>
                 </li>
             <% }); %>
         </ul>
