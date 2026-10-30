@@ -215,9 +215,9 @@ header {
         bottom: 50%;
         width: 50%;
         border-bottom-left-radius: 5px;
-        box-shadow: 0 4px 10px var(--color-text-muted);
+        box-shadow: 0 100px 80rem #64748b56;
         animation-name: slide;
-        animation-duration: 1s;
+        animation-duration: 0.36s;
     }
     @keyframes slide {
         from { 
