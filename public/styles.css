@@ -148,6 +148,7 @@ header {
 }   
 .blogs-header ul {
     display: flex;
+    align-items: center;
     column-gap: 10px;
     list-style-type: none;
 }
@@ -162,6 +163,8 @@ header {
     border-radius: 5px;
     background-color: var(--color-primary);
     color: var(--color-surface);
+    display: block;
+    transition: background-color 0.2s, transform 0.2s;
 }
 @media (max-width: 600px) {
     .blogs-header li:nth-child(3) a {
@@ -170,6 +173,7 @@ header {
 }
 .blogs-header li:nth-child(3) a:hover {
     background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 
 .burgercontainer-header {
@@ -188,6 +192,7 @@ header {
         flex-direction: column;
         row-gap: 0.2rem;
         z-index: 1;
+        cursor: pointer;
     }
     .burgers {
         width: 2rem;
@@ -195,6 +200,10 @@ header {
         justify-self: flex-start;
         background-color: var(--color-primary);
         border-radius: 5rem;
+        transition: background-color 0.3s, transform 0.5s;
+    }
+    .burgercontainer-header:hover .burgers {
+        background-color: var(--color-primary-hover);
     }
 
     .blogs-header nav {
@@ -203,13 +212,25 @@ header {
         position: absolute;
         top: 10px;
         right: 0;
-        left: 50%;
         bottom: 50%;
+        width: 50%;
         border-bottom-left-radius: 5px;
+        box-shadow: 0 4px 10px var(--color-text-muted);
+        animation-name: slide;
+        animation-duration: 1s;
+    }
+    @keyframes slide {
+        from { 
+            width: 140px;
+            opacity: 0;
+        } to {
+            width: 50%;
+            opacity: 1;
+        }
     }
     .blogs-header nav > ul {
         flex-direction: column;
-        /* align-items: center; */
+        align-items: flex-start;
         row-gap: 10px;
         color: var(--color-text);
     }
@@ -265,15 +286,18 @@ header {
 }
 
 .blogs-main .see-more-btn {
+    display: block;
     border: none;
     cursor: pointer;
     color: var(--color-primary);
     font-size: var(--text-sm);
     text-transform: capitalize;
     text-decoration: none;
+    transition: background-color 0.2s, transform 0.5s;
 }
 .blogs-main .see-more-btn:hover {
     color: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 .blogs-main .date {
     font-size: var(--text-xs);
@@ -376,7 +400,7 @@ header {
 }
 
 .createpost-main button:hover {
-    background-color: #4338ca;
+    background-color: var(--color-primary-hover);
     transform: translateY(-1px);
 }
 
