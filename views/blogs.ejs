@@ -31,7 +31,7 @@
         <ul>
             <% posts.forEach(post => { %>
                 <li>
-                    <h3 class="post-title"><%= post.title %></h3>
+                    <a href="/feeds/<%= post.id %>"><h3 class="post-title"><%= post.title %></h3></a>
                     <p class="post-content"><%= post.content.length > 150 ? post.content.slice(0, 150) + '...' : post.content %></p>
                     <% if (post.content.length > 150) { %>
                         <a href="/feeds/<%= post.id %>" class="see-more-btn">
