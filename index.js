@@ -9,8 +9,8 @@ app.set("view engine", "ejs");
 const posts = [
     { 
         id: 3, 
-        title: 'Third Post', 
-        content: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sit minima ex maxime. Aliquam explicabo omnis cumque quasi sint deleniti repudiandae.', 
+        title: 'I Tried to Impress My Crush, But My Stomach Had Other Plans', 
+        content: "There are embarrassing moments, and then there are moments that make you consider changing your name, moving to another country, and pretending you never existed. Unfortunately, I experienced the second one on a beautiful Saturday afternoon.\n\nIt all started when I decided to impress a girl I had been crushing on for months. Let's call her Sarah. She was beautiful, funny, intelligent, and, most importantly, she laughed at my jokes. At least, I thought she did. Looking back, she was probably just being polite.\n\nWe agreed to meet at a fancy restaurant. I arrived thirty minutes early because I wanted to look responsible. I had watched a few YouTube videos on how to behave like a gentleman, so I was fully prepared. I even practiced saying 'Good evening' in front of my mirror.\n\nEverything was going perfectly until the waiter brought the menu. I wanted to order something expensive to make a good impression, but I couldn't pronounce half the things written on it. I eventually pointed at something and confidently said, 'I'll have that one.'\n\nSarah smiled. 'Interesting choice.'\n\nI smiled back, pretending I knew what I had ordered.\n\nTwenty minutes later, the food arrived. It looked like someone had placed three leaves and a small stone on a plate. I stared at it, wondering whether the restaurant had forgotten the actual food.\n\nStill, I maintained my confidence.\n\nThen came the disaster.\n\nHalfway through our conversation, my stomach started making strange noises. At first, I ignored them. Then came another sound, louder than the first. Sarah stopped talking and looked at me.\n\n'Are you okay?' she asked.\n\n'Absolutely,' I replied. 'That's just my stomach appreciating the food.'\n\nShe laughed. I laughed too. Everything seemed fine until my stomach produced a sound so loud that the couple sitting behind us turned around.\n\nI immediately blamed the chair.\n\n'Old furniture,' I whispered.\n\nSarah was now laughing so hard that tears were rolling down her cheeks. And just when I thought things couldn't get worse, my stomach decided to release what sounded like a motorcycle struggling to start.\n\nI wanted the ground to open up and swallow me.\n\nBut surprisingly, Sarah held my hand and said, 'You know what? You're actually funnier than I expected.'\n\nThat evening, we exchanged numbers and agreed to meet again.\n\nSo, what did I learn from this experience?\n\nNever order food you cannot pronounce, never trust your stomach on a first date, and most importantly, if your crush laughs at your embarrassing moments instead of running away, there's hope for you.\n\nWe're still dating today. And yes, she still reminds me about the restaurant incident whenever she wants to win an argument.\n\nI went there hoping to impress her. Instead, my stomach became the main character.", 
         userId: 'user3', 
         date: new Date("2026-07-24").toDateString() 
     },
@@ -33,6 +33,10 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
     res.render('index.ejs');
+});
+
+app.get('/about', (req, res) => {
+    res.render('about.ejs')
 });
 
 app.get('/feeds', (req, res) => {
