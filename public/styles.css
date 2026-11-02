@@ -154,11 +154,15 @@ header {
 }
 /* .blogs-header li {
 } */
-.blogs-header a {
+.blogs-header > nav > ul a {
     text-decoration: none;
     color: var(--color-text-muted);
 }
-.blogs-header li:nth-child(3) a {
+.blogs-header > nav > ul a:hover {
+    text-decoration: underline;
+    color: var(--color-primary);
+}
+.blogs-header li:last-child a {
     padding: 10px 20px;
     border-radius: 5px;
     background-color: var(--color-primary);
@@ -166,12 +170,7 @@ header {
     display: block;
     transition: background-color 0.2s, transform 0.2s;
 }
-@media (max-width: 600px) {
-    .blogs-header li:nth-child(3) a {
-        font-size: var(--text-sm);
-    }
-}
-.blogs-header li:nth-child(3) a:hover {
+.blogs-header li:last-child a:hover {
     background-color: var(--color-primary-hover);
     transform: translateY(-1px);
 }
@@ -200,7 +199,7 @@ header {
         justify-self: flex-start;
         background-color: var(--color-primary);
         border-radius: 5rem;
-        transition: background-color 0.3s, transform 0.5s;
+        transition: background-color 0.3s, transform 0.3s;
     }
     .burgercontainer-header:hover .burgers {
         background-color: var(--color-primary-hover);
@@ -262,12 +261,18 @@ header {
     justify-self: flex-start;
 }
 /* Blogs main */
-.blogs-main {
+.blogs-main, .blogs-about {
     padding: 1.5rem 0.625rem;
     row-gap: 1.5rem;
 }
-.blogs-main > ul h3 {
+.blogs-main > ul > li > a {
+    display: block;
     color: var(--color-text);
+    text-decoration: none;
+}
+.blogs-main > ul > li > a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
 }
 .blogs-main > div > p {
     color: var(--color-text-muted);
@@ -287,7 +292,7 @@ header {
 }
 
 .blogs-main .see-more-btn {
-    display: block;
+    display: inline;
     border: none;
     cursor: pointer;
     color: var(--color-primary);
@@ -307,6 +312,9 @@ header {
 
 /* useridpost main */
 @media (max-width: 900px) {
+    .useridpost-main h1 {
+        font-size: 24px;
+    }
     .useridpost-main {
         padding: 1.5rem 0.625rem;
         text-align: center;
