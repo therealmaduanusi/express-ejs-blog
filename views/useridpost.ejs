@@ -1,7 +1,26 @@
 <%- include('partial/header') %>
-    <header class="index-header">
-        <div class="logo">M</div>
-        <p>Madu's Blog</p>
+    <header class="blogs-header">
+         <!-- The checkbox tracks the open/close state -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burgercontainer-header">
+            <div class="burgers burger1"></div>
+            <div class="burgers burger2"></div>
+            <div class="burgers burger3"></div>
+        </label>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/feeds">Feeds</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/createpost">Create Post &rarr;</a></li>
+            </ul>
+        </nav>
+        
+        <div>
+            <div class="logo">M</div>
+            <!-- <h1>Bloggie</h1> -->
+            <!-- <p>Welcome to the blog feed!</p> -->
+        </div>
     </header>
     <main class="useridpost-main">
         <h1><%= post.title %></h1>
