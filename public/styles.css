@@ -173,6 +173,8 @@ header {
 .blogs-header li:last-child a:hover {
     background-color: var(--color-primary-hover);
     transform: translateY(-1px);
+    text-decoration: none;
+    color: var(--color-surface);
 }
 
 .burgercontainer-header {
@@ -311,6 +313,10 @@ header {
 }
 
 /* useridpost main */
+.useridpost-main {  
+    padding: 1.5rem 0.625rem;
+    row-gap: 1.5rem;
+}
 @media (max-width: 900px) {
     .useridpost-main h1 {
         font-size: 24px;
