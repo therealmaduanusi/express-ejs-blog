@@ -222,7 +222,7 @@ header {
     }
     @keyframes slide {
         from { 
-            width: 140px;
+            width: 195px;
             opacity: 0;
         } to {
             width: 60%;
