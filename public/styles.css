@@ -83,6 +83,11 @@ header {
     justify-content: space-between;
 }
 
+header > div > a {
+    display: block;
+    text-decoration: none;
+}
+
 .logo {
     background-color: var(--color-primary);
     color: var(--color-surface);
