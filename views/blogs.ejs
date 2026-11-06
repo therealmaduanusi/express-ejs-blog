@@ -1,6 +1,12 @@
 <%- include('partial/header') %>
     <header class="blogs-header">
+        <%# function handleClick() { %>
+            <%# let post = 'javaScript' %>
+            <%# console.log(post) %>
+        <%# } %>
+        <%# handleClick(posts) %>
         <!-- The checkbox tracks the open/close state -->
+        <!-- <button class="filterTypeBtn" onclick="handleClick()">click</button> -->
         <input type="checkbox" id="menu-toggle" class="menu-toggle">
         <label for="menu-toggle" class="burgercontainer-header">
             <div class="burgers burger1"></div>
@@ -15,7 +21,15 @@
                 <li><a href="/createpost">Create Post &rarr;</a></li>
             </ul>
         </nav>
-        
+        <form action="/filter" method="GET" class="filter-form">
+            <select name="category" id="category">
+                <option value="all">All</option>
+                <option value="life">Life</option>
+                <option value="inspirational">Inspirational</option>
+                <option value="comedy">Comedy</option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
         <div>
             <a href="/">
                 <div class="logo">M</div>
@@ -27,13 +41,19 @@
 
     <main class="blogs-main">
         <div>
-            <h2>Latest Posts </h2>
-            <p>Explore into the realm of reading some amazing stories, novel or even sharing yours for others to read and have fun by going into your great mind of wonders</p>
+            <% if (posts.length === 0) { %>
+                <h2>No Blogs Available</h2>
+                <p>Check out other amazing posts or try a different category by <a href="/feeds" class="see-more-btn">Click here &rarr;</a></p>
+            <% } else { %>
+                <h2>Latest Posts </h2>
+                <p>Explore into the realm of reading some amazing stories, novel or even sharing yours for others to read and have fun by going into your great mind of wonders</p>
+            <% } %>
         </div>
         <ul>
             <% posts.forEach(post => { %>
                 <li>
                     <a href="/feeds/<%= post.id %>"><h3 class="post-title"><%= post.title %></h3></a>
+                    <p class="post-category">Category: <%= post.category %></p>
                     <p class="post-content"><%= post.content.length > 150 ? post.content.slice(0, 150) + '...' : post.content %></p>
                     <% if (post.content.length > 150) { %>
                         <a href="/feeds/<%= post.id %>" class="see-more-btn">
