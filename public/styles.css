@@ -232,19 +232,19 @@ header > div > a {
 /* Responsive design */
 @media (max-width: 680px) {
     .filter-form {
-        width: 65%;
+        width: 70%;
         gap: 8px;
         padding: 8px;
     }
 
     .filter-form select {
-        padding: 11px 32px 11px 10px;
+        padding: 8px 32px 8px 10px;
         font-size: 13px;
         background-position: right 8px center;
     }
 
     .filter-form button {
-        padding: 11px 16px;
+        padding: 8px 16px;
         font-size: 13px;
     }
 }
@@ -254,7 +254,7 @@ header > div > a {
 .blogs-header ul {
     display: flex;
     align-items: center;
-    column-gap: 10px;
+    column-gap: 5px;
     list-style-type: none;
 }
 /* .blogs-header li {
@@ -325,7 +325,7 @@ header > div > a {
         border-bottom-left-radius: 5px;
         box-shadow: 0 100px 80rem #64748b56;
         animation-name: slide;
-        animation-duration: 0.36s;
+        animation-duration: 0.3s;
     }
     @keyframes slide {
         from { 
@@ -399,7 +399,36 @@ header > div > a {
     border-radius: 5px;
     color: var(--color-text);
 }
-
+.post-category {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: var(--font-semibold);
+    padding: 5px 10px;
+    border-radius: 10px;
+    justify-self: start;
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+.post-category.inspirational {
+    background-color: #EEF2FF;
+    color:	#4338CA;
+}
+.post-category.lifestyle {
+    background-color: #D1FAE5;
+    color:	#047857;
+}
+.post-category.entertainment {
+    background-color: 	#FEF3C7;
+    color:	#B45309;
+}
+.post-category.relationships {
+    background-color: #FCE7F3;
+    color:	#BE185D;
+}
+.post-category.knowledge {
+    background-color: #E0F2FE;
+    color:	#0369A1;
+}
 .blogs-main .see-more-btn {
     display: inline;
     border: none;
