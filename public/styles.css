@@ -308,7 +308,7 @@ header > div > a {
         justify-self: flex-start;
         background-color: var(--color-primary);
         border-radius: 5rem;
-        transition: background-color 0.3s, transform 0.3s;
+        transition: background-color 0.3s, transform 0.2s;
     }
     .burgercontainer-header:hover .burgers {
         background-color: var(--color-primary-hover);
@@ -378,6 +378,7 @@ header > div > a {
     display: block;
     color: var(--color-text);
     text-decoration: none;
+    text-transform: capitalize;
 }
 .blogs-main > ul > li > a:hover {
     color: var(--color-primary-hover);
@@ -409,23 +410,28 @@ header > div > a {
     margin: 5px 0;
     text-transform: capitalize;
 }
-.post-category.inspirational {
+.post-category.inspirational,
+.useridpost-main > .inspirational {
     background-color: #EEF2FF;
     color:	#4338CA;
 }
-.post-category.lifestyle {
+.post-category.lifestyle,
+.useridpost-main > .lifestyle {
     background-color: #D1FAE5;
     color:	#047857;
 }
-.post-category.entertainment {
+.post-category.entertainment,
+.useridpost-main > .entertainment {
     background-color: 	#FEF3C7;
     color:	#B45309;
 }
-.post-category.relationships {
+.post-category.relationships,
+.useridpost-main > .relationships {
     background-color: #FCE7F3;
     color:	#BE185D;
 }
-.post-category.knowledge {
+.post-category.knowledge,
+.useridpost-main > .knowledge {
     background-color: #E0F2FE;
     color:	#0369A1;
 }
@@ -447,15 +453,25 @@ header > div > a {
     font-size: var(--text-xs);
     color: var(--color-text-muted);
 }
-
-/* useridpost main */
+ 
+/* Useridpost Main */
 .useridpost-main {  
     padding: 1.5rem 0.625rem;
     row-gap: 1.5rem;
 }
+.useridpost-main > .inspirational,
+.useridpost-main > .lifestyle,
+.useridpost-main > .entertainment,
+.useridpost-main > .relationships,
+.useridpost-main > .knowledge {
+    padding: 5px 10px;
+    align-self: flex-start;
+    border-radius: 10px;
+}
 @media (max-width: 900px) {
     .useridpost-main h1 {
         font-size: 24px;
+        text-transform: capitalize;
     }
     .useridpost-main {
         padding: 1.5rem 0.625rem;
@@ -503,7 +519,8 @@ header > div > a {
 
 /* Text input and textarea */
 .createpost-main input,
-.createpost-main textarea {
+.createpost-main textarea,
+.createpost-main select {
     width: 100%;
     padding: 12px 14px;
     box-sizing: border-box;
