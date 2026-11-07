@@ -813,15 +813,16 @@ app.get('/createpost', (req, res) => {
 });
 
 app.post('/post', (req, res) => {
-    const { title, content } = req.body;
+    const { title, content, category } = req.body;
     const newPost = {
         id: posts.length + 1,
         title: title,
+        category: category,
         content: content,
         date: new Date().toDateString()
     };
     posts.unshift(newPost);
-    console.log(req.body);
+    // console.log(req.body);
     res.redirect('/feeds');
 });
 
