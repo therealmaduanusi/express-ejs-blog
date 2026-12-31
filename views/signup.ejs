@@ -1,0 +1,33 @@
+<%- include('partial/header') %>
+    <main class="signup-page">
+        <section class="signup-card">
+            <div class="signup-text-content">
+                <div class="brand">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                        d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        />
+                    </svg>
+                    <span>Bloggie</span>
+                </div>
+                <h2>Create your account</h2>
+                <p>Enter your details to get started</p>
+            </div>
+            <form action="/register" method="post"  class="login-form">
+                <label for="userName">Username:</label>
+                <input type="text" id="userName" name="username" placeholder="John">
+                <label for="email">Email:</label>
+                <input type="text" id="email" name="email" placeholder="you@example.com">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="passwords" placeholder="••••••••">
+                <button type="submit">Sign up</button>
+            </form>
+            <p style="text-align: center;">Already have an account? <a href="/login">Log in</a></p>
+        </section>
+    </main>
+<%- include('partial/footer') %>

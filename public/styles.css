@@ -96,6 +96,93 @@ header > div > a {
     border-radius: 5px;
 }
 
+
+/* LOGIN FORM STYLE */
+.signup-page,
+.login-page {
+    align-items: center;
+}
+.signup-card,
+.login-card {
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    background-color: #fff;
+    max-width: 450px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 5px;
+}
+.signup-card > .signup-text-content,
+.login-card > .login-text-content {
+    margin-bottom: 7px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.brand-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+.login-form input,
+.login-form label,
+.login-form button {
+    display: block;
+    width: 100%;
+}
+.login-form label {
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+}
+.login-form input {
+    border: 1px solid var(--color-border);
+    margin-bottom: 7px;
+    outline: none;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.login-form input:focus {
+    outline: 1px solid var(--color-primary-hover);
+}
+.login-form button {
+    cursor: pointer;
+    padding: 10px 5px;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font-weight: var(--font-bold);
+    transition: background-color 0.2s, transform 0.2s;
+    border-radius: 5px;
+    border: none;
+}
+.login-form button:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+.signup-card p > a,
+.login-card p > a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: background-color 0.2s ease;
+}
+.signup-card p > a:hover,
+.login-card p > a:hover {
+    color: var(--color-primary-hover);
+}
+
 /* index styles */
 .index-header > p {
     font-weight: var(--font-medium);

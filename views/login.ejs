@@ -1,0 +1,31 @@
+<%- include('partial/header') %>
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-text-content">
+                <div class="brand">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                        d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        />
+                    </svg>
+                    <span>Bloggie</span>
+                </div>
+                <h2>Welcome back</h2>
+                <p>Login to your account</p>
+            </div>
+            <form action="/login" method="post" class="login-form">
+                <label for="userName">Username:</label>
+                <input type="text" id="userName" name="username" placeholder="John">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="passwords" placeholder="••••••••">
+                <button type="submit">Login</button>
+            </form>
+            <p style="text-align: center;">Don't have an account? <a href="/signup">Sign up</a></p>
+        </section>
+    </main>
+<%- include('partial/footer') %>
