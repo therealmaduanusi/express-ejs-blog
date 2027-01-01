@@ -1,13 +1,11 @@
 import express from "express";
-import pg from "pg";
 import bcrypt from "bcrypt"
 import session from "express-session";
-import env from "dotenv"
+import db from "./db.js" // database connection
 
 const app = express();
 const port = 3000;
 const salt = 10;
-env.config()
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -17,22 +15,6 @@ app.use(session({
     // }
 }))
 
-const db = new  pg.Client({
-    user: process.env.PG_USER,
-    host: process.env.PG_HOST,
-    database: process.env.PG_DATABASE,
-    password: process.env.PG_PASSWORD,
-    port: process.env.PG_PORT
-})
-
-db.connect();
-
-// bcrypt.hash('hello', salt, (err, hash) => {
-//     console.log(hash);
-// });
-// bcrypt.compare('hell', '$2b$10$dfIPMDWCXU.OJSSgBmf4yuCp.hpusH3tInehlcbrqnG34VaQhvtYW', (err, result) => {
-//     console.log(result);
-// })
 
 app.set("view engine", "ejs");
 // app.set("views", "./views");
