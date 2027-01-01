@@ -822,8 +822,8 @@ function isAuthenticated(req, res, next) {
     return res.redirect('/signup')
 }
 
-app.get('/', isAuthenticated, async (req, res) => {
-    console.log(req.session.user_id);
+app.get('/', isAuthenticated, async (req, res, next) => {
+    // console.log(req.session.user_id);
     try {
         const result = await db.query(
         'SELECT username FROM registeruser WHERE user_id = $1',
@@ -836,7 +836,11 @@ app.get('/', isAuthenticated, async (req, res) => {
     } catch (err) {
         next(err);
     }
-    // res.render('index.ejs');
+});
+app.use((err, req, res, next) => {
+  console.error('Unhandled route error:', err);
+  if (res.headersSent) return next(err);
+  return res.status(500).send('Something went wrong');
 });
 
 app.get('/signup', (req, res) => {
@@ -877,10 +881,7 @@ app.post('/login', async(req, res) => {
                         }
                         return res.redirect('/');
                     });
-                    // return res.redirect('/');
                 });
-                // return res.render("index.ejs", { username: username });
-                // return res.redirect("/")
             }
             res.redirect('/login')
         })
@@ -889,8 +890,7 @@ app.post('/login', async(req, res) => {
         console.error(`Error Message: ${error.code}`)
         res.redirect('/login')
     }
-    // res.send(`you've login`)
-})
+});
 app.post('/register', async (req, res) => {
     const {email, username, passwords} = req.body;
     
@@ -915,17 +915,26 @@ app.post('/register', async (req, res) => {
         bcrypt.hash(passwords, salt, async (err, hash) => {
             const result = await db.query("INSERT INTO registeruser (email, username, passwords) VALUES ($1, $2, $3) RETURNING user_id, email, username", [formattedEmail, formattedUsername, hash]);
             console.log("rowCount:", result.rowCount, "rows:", result.rows);
-            req.session.user_id = result.rows[0].user_id;
             console.log(req.session.user_id);
             
             if (result.rowCount === 0) {
                 return res.status(500).redirect('/signup');
             }
-            const newUser = result.rows[0].username;
-            console.log(newUser);
-            // req.session.save()
-            // return res.status(200).render("index.ejs", {username: newUser})
-            return res.redirect("/")
+            return req.session.regenerate((err) => {
+                console.log(`Error Message: ${err}`);
+                if (err) {
+                    console.error('Session regenerate error:', err);
+                    return res.status(500).redirect('/login');
+                }
+                req.session.user_id = result.rows[0].user_id;
+                console.log(req.session.user_id);
+                req.session.save(err => {
+                    if (err) {
+                        return console.error('Session save error:', err);
+                    }
+                    return res.redirect('/');
+                });
+            });
         })
     } catch (error) {
         console.error("Register error:", error.code, error.message);
