@@ -1,7 +1,38 @@
 import express from "express";
+import pg from "pg";
+import bcrypt from "bcrypt"
+import session from "express-session";
+import env from "dotenv"
 
 const app = express();
 const port = 3000;
+const salt = 10;
+env.config()
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    // cookie: {
+    //     maxAge: 1000 * 60 * 60
+    // }
+}))
+
+const db = new  pg.Client({
+    user: process.env.PG_USER,
+    host: process.env.PG_HOST,
+    database: process.env.PG_DATABASE,
+    password: process.env.PG_PASSWORD,
+    port: process.env.PG_PORT
+})
+
+db.connect();
+
+// bcrypt.hash('hello', salt, (err, hash) => {
+//     console.log(hash);
+// });
+// bcrypt.compare('hell', '$2b$10$dfIPMDWCXU.OJSSgBmf4yuCp.hpusH3tInehlcbrqnG34VaQhvtYW', (err, result) => {
+//     console.log(result);
+// })
 
 app.set("view engine", "ejs");
 // app.set("views", "./views");
@@ -781,19 +812,138 @@ const posts = originalPosts.map((post) => {
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
-    res.render('index.ejs');
+function isAuthenticated(req, res, next) {
+    console.log(`Request SESSION: ${req.session}`);
+    console.log(`Request SESSION user: ${req.session.user_id}`);
+    // req.session.user_id = 26
+    if (req.session && req.session.user_id) {
+        return next()
+    }
+    return res.redirect('/signup')
+}
+
+app.get('/', isAuthenticated, async (req, res) => {
+    console.log(req.session.user_id);
+    try {
+        const result = await db.query(
+        'SELECT username FROM registeruser WHERE user_id = $1',
+        [req.session.user_id]
+        );
+        console.log(result.rows);
+        
+        const username = result.rows[0]?.username ?? req.session.username;
+        return res.render('index.ejs', { username });
+    } catch (err) {
+        next(err);
+    }
+    // res.render('index.ejs');
 });
 
-app.get('/about', (req, res) => {
+app.get('/signup', (req, res) => {
+    // console.log(req.session.user_id);
+    res.render('signup.ejs');
+})
+app.get('/login', (req, res) => {
+    res.render('login.ejs');
+})
+
+app.post('/login', async(req, res) => {
+    const {username, passwords} = req.body;
+    // console.log(req.body);
+    try {
+        const formattedUsername = username.trim().toLowerCase()
+        const existingUser = await db.query("SELECT * FROM registeruser WHERE username = $1", [formattedUsername]);
+        // console.log(existingUser.rows);
+        const userData = existingUser.rows[0]
+        if (existingUser.rows.length === 0) {
+            res.render('login.ejs', { error: "User Name not found" })
+        }
+        bcrypt.compare(passwords, userData.passwords, (err, result) => {
+            // console.log(`Result: ${result} Entered password: ${passwords} Password in db: ${userData.passwords}`);
+            if (result) {
+                console.log('login successful');
+                // req.session.user_id = userData.user_id;
+                return req.session.regenerate((err) => {
+                    console.log(`Error Message: ${err}`);
+                    if (err) {
+                        console.error('Session regenerate error:', err);
+                        return res.status(500).redirect('/login');
+                    }
+                    req.session.user_id = userData.user_id;
+                    console.log(req.session.user_id);
+                    req.session.save(err => {
+                        if (err) {
+                            return console.error('Session save error:', err);
+                        }
+                        return res.redirect('/');
+                    });
+                    // return res.redirect('/');
+                });
+                // return res.render("index.ejs", { username: username });
+                // return res.redirect("/")
+            }
+            res.redirect('/login')
+        })
+        
+    } catch (error) {
+        console.error(`Error Message: ${error.code}`)
+        res.redirect('/login')
+    }
+    // res.send(`you've login`)
+})
+app.post('/register', async (req, res) => {
+    const {email, username, passwords} = req.body;
+    
+    
+    try {
+        const formattedUsername = username.trim().toLowerCase()
+        const formattedEmail = email.trim().toLowerCase()
+        if (!formattedEmail || !formattedUsername || !passwords) {
+            console.log('Enter a value')
+            return res.status(400).redirect('/signup')
+        }
+        
+        // Check if user already exist
+        const existingUser = await db.query("SELECT user_id FROM registeruser WHERE email = $1 OR username = $2", [formattedEmail, formattedUsername]);
+        console.log(existingUser.rows);
+        if (existingUser.rows.length > 0) {
+            console.log(`User already exist try login or create a new account`);
+            return res.redirect('/signup')
+        }
+
+        // Insert user data
+        bcrypt.hash(passwords, salt, async (err, hash) => {
+            const result = await db.query("INSERT INTO registeruser (email, username, passwords) VALUES ($1, $2, $3) RETURNING user_id, email, username", [formattedEmail, formattedUsername, hash]);
+            console.log("rowCount:", result.rowCount, "rows:", result.rows);
+            req.session.user_id = result.rows[0].user_id;
+            console.log(req.session.user_id);
+            
+            if (result.rowCount === 0) {
+                return res.status(500).redirect('/signup');
+            }
+            const newUser = result.rows[0].username;
+            console.log(newUser);
+            // req.session.save()
+            // return res.status(200).render("index.ejs", {username: newUser})
+            return res.redirect("/")
+        })
+    } catch (error) {
+        console.error("Register error:", error.code, error.message);
+        console.log(`Error Message: ${error}`)
+        console.log(`Couldn't register user try again`)
+        return res.redirect('/signup')
+    }
+})
+
+app.get('/about', isAuthenticated, (req, res) => {
     res.render('about.ejs')
 });
 
-app.get('/feeds', (req, res) => {
+app.get('/feeds', isAuthenticated, (req, res) => {
     res.render('blogs.ejs', { posts: posts });
 });
 
-app.get('/feeds/:id', (req, res) => {
+app.get('/feeds/:id', isAuthenticated, (req, res) => {
     const postid = Number(req.params.id);
     const post = posts.find(post => post.id === postid);
     // console.log(post);
@@ -801,18 +951,18 @@ app.get('/feeds/:id', (req, res) => {
 })
 
 // filtering posts by category
-app.get('/filter', (req, res) => {
+app.get('/filter', isAuthenticated, (req, res) => {
     const category = req.query.category;
     // console.log(req.query.category);
     let filteredPosts = category === 'all' ? posts : posts.filter(post => post.category === category);
     res.render('blogs.ejs', { posts: filteredPosts });
 });
 
-app.get('/createpost', (req, res) => {
+app.get('/createpost', isAuthenticated, (req, res) => {
     res.render('createpost.ejs');
 });
 
-app.post('/post', (req, res) => {
+app.post('/post', isAuthenticated, (req, res) => {
     const { title, content, category } = req.body;
     const newPost = {
         id: posts.length + 1,
