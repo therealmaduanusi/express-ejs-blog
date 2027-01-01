@@ -218,7 +218,6 @@ header > div > a {
     /* index-main */
     .index-main {
         padding: 0 10px;
-        align-items: center;
     }
     .index-main h1 {
         font-size: var(--text-2xl);
@@ -395,7 +394,7 @@ header > div > a {
         justify-self: flex-start;
         background-color: var(--color-primary);
         border-radius: 5rem;
-        transition: background-color 0.3s, transform 0.2s;
+        transition: background-color 0.2s, transform 0.2s;
     }
     .burgercontainer-header:hover .burgers {
         background-color: var(--color-primary-hover);
@@ -412,7 +411,8 @@ header > div > a {
         border-bottom-left-radius: 5px;
         box-shadow: 0 100px 80rem #64748b56;
         animation-name: slide;
-        animation-duration: 0.3s;
+        animation-duration: 0.04s;
+        animation-timing-function: ease;
     }
     @keyframes slide {
         from { 
